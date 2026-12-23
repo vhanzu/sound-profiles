@@ -1,0 +1,7 @@
+# Build output
+/build/
+*.apk
+*.idsig
+
+# Signing key, created by build.ps1 when missing
+*.keystore

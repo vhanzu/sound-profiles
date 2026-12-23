@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <View
+        android:id="@+id/sample"
+        android:layout_width="match_parent"
+        android:layout_height="48dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:labelFor="@+id/hue"
+        android:text="@string/picker_hue" />
+
+    <SeekBar
+        android:id="@id/hue"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:max="360"
+        android:maxHeight="12dp"
+        android:minHeight="12dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:labelFor="@+id/saturation"
+        android:text="@string/picker_saturation" />
+
+    <SeekBar
+        android:id="@id/saturation"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:max="100"
+        android:maxHeight="12dp"
+        android:minHeight="12dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:labelFor="@+id/brightness"
+        android:text="@string/picker_brightness" />
+
+    <SeekBar
+        android:id="@id/brightness"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:max="100"
+        android:maxHeight="12dp"
+        android:minHeight="12dp" />
+</LinearLayout>

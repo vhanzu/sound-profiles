@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Profiluri de sunet</string>
+    <string name="widget_header">Profil de sunet</string>
+    <string name="normal">Normal</string>
+    <string name="vibrate">Vibrații</string>
+    <string name="muted">Silențios</string>
+    <string name="active_description">%1$s, activ</string>
+    <string name="confirm_title">Comutați pe %1$s</string>
+    <string name="confirm_question">Comutați pe %1$s?</string>
+    <string name="confirm_switch">Comutați</string>
+    <string name="access_needed">Pentru modul silențios, permiteți aplicației Profiluri de sunet să controleze funcția Nu deranjați.</string>
+    <string name="grant_access">Permiteți accesul</string>
+    <string name="add_widget">Adăugați widgetul pe ecranul de pornire</string>
+    <string name="setting_theme">Temă</string>
+    <string name="setting_color">Culoare</string>
+    <string name="setting_size">Mărime</string>
+    <string name="setting_opacity">Opacitatea fundalului: %1$d%%</string>
+    <string name="setting_show_header">Afișați titlul</string>
+    <string name="setting_show_labels">Afișați numele butoanelor</string>
+    <string name="done">Gata</string>
+    <string-array name="theme_names">
+        <item>Ca telefonul</item>
+        <item>Luminoasă</item>
+        <item>Întunecată</item>
+    </string-array>
+    <string-array name="color_names">
+        <item>Automată</item>
+        <item>Albastru</item>
+        <item>Verde</item>
+        <item>Portocaliu</item>
+        <item>Roșu</item>
+        <item>Mov</item>
+        <item>Gri</item>
+        <item>Turcoaz</item>
+        <item>Galben</item>
+        <item>Roz</item>
+        <item>Bleu</item>
+        <item>Verde lime</item>
+        <item>Maro</item>
+        <item>Personalizată</item>
+    </string-array>
+    <string-array name="size_names">
+        <item>Mică</item>
+        <item>Medie</item>
+        <item>Mare</item>
+    </string-array>
+    <string name="setting_confirm">Confirmare</string>
+    <string-array name="confirm_names">
+        <item>Amprentă</item>
+        <item>PIN</item>
+        <item>Dialog</item>
+    </string-array>
+    <string name="choose_color">Alegeți culoarea</string>
+    <string name="picker_hue">Nuanță</string>
+    <string name="picker_saturation">Saturație</string>
+    <string name="picker_brightness">Luminozitate</string>
+</resources>

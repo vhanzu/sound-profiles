@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sound Profiles</string>
+    <string name="widget_header">Sound profile</string>
+    <string name="normal">Normal</string>
+    <string name="vibrate">Vibrate</string>
+    <string name="muted">Muted</string>
+    <string name="active_description">%1$s, active</string>
+    <string name="confirm_title">Switch to %1$s</string>
+    <string name="confirm_question">Switch to %1$s?</string>
+    <string name="confirm_switch">Switch</string>
+    <string name="access_needed">To mute the phone, allow Sound Profiles to control Do Not Disturb.</string>
+    <string name="grant_access">Allow access</string>
+    <string name="add_widget">Add widget to home screen</string>
+    <string name="setting_theme">Theme</string>
+    <string name="setting_color">Color</string>
+    <string name="setting_size">Size</string>
+    <string name="setting_opacity">Background opacity: %1$d%%</string>
+    <string name="setting_show_header">Show title</string>
+    <string name="setting_show_labels">Show button names</string>
+    <string name="done">Done</string>
+    <string-array name="theme_names">
+        <item>Same as phone</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+    <string-array name="color_names">
+        <item>Automatic</item>
+        <item>Blue</item>
+        <item>Green</item>
+        <item>Orange</item>
+        <item>Red</item>
+        <item>Purple</item>
+        <item>Gray</item>
+        <item>Teal</item>
+        <item>Yellow</item>
+        <item>Pink</item>
+        <item>Light blue</item>
+        <item>Lime</item>
+        <item>Brown</item>
+        <item>Custom</item>
+    </string-array>
+    <string-array name="size_names">
+        <item>Small</item>
+        <item>Medium</item>
+        <item>Large</item>
+    </string-array>
+    <string name="setting_confirm">Confirmation</string>
+    <string-array name="confirm_names">
+        <item>Fingerprint</item>
+        <item>PIN</item>
+        <item>Dialog</item>
+    </string-array>
+    <string name="choose_color">Choose color</string>
+    <string name="picker_hue">Hue</string>
+    <string name="picker_saturation">Saturation</string>
+    <string name="picker_brightness">Brightness</string>
+</resources>
