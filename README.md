@@ -3,7 +3,8 @@
 An Android home screen widget for switching between **Normal**, **Vibrate** and **Muted**.
 Each switch asks for confirmation first, so an accidental tap changes nothing.
 
-Requires Android 9 or newer. The app is in English and Romanian and follows the phone's language.
+Requires Android 8 or newer. The app is in English and Romanian and follows the phone's language;
+on Android 13 and newer you can also choose the language in the app.
 
 ## Install
 
@@ -17,11 +18,15 @@ Requires Android 9 or newer. The app is in English and Romanian and follows the 
 Open the app to change:
 
 - **Theme:** same as phone, light or dark
-- **Color:** automatic (from the wallpaper on Android 12 and newer), 12 presets or your own
-- **Size** of the icons and text, and the **background opacity**
+- **Style:** colorful, black and white, gradient, neon, pastel or glass
+- **Color:** automatic (the style's own colors; in black and white, from the wallpaper on
+  Android 12 and newer), 12 presets or your own
+- **Size** of the icons and text, the widget's **height** within its row, and the
+  **background opacity**
 - Whether the **title** and **button names** are shown
 - **Confirmation:** fingerprint, PIN or a simple dialog. If the phone isn't set up for the
-  chosen one, the next simpler one is used.
+  chosen one, the next simpler one is used. Fingerprint is offered only on
+  phones with a sensor and Android 9 or newer.
 
 The settings apply to every Sound Profiles widget on the phone.
 

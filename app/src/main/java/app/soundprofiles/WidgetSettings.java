@@ -11,6 +11,13 @@ final class WidgetSettings {
     static final int THEME_LIGHT = 1;
     static final int THEME_DARK = 2;
 
+    static final int STYLE_COLORFUL = 0;
+    static final int STYLE_BLACK_WHITE = 1;
+    static final int STYLE_GRADIENT = 2;
+    static final int STYLE_NEON = 3;
+    static final int STYLE_PASTEL = 4;
+    static final int STYLE_GLASS = 5;
+
     static final int COLOR_AUTO = 0;
     static final int COLOR_CUSTOM = 13; // last entry
 
@@ -21,9 +28,11 @@ final class WidgetSettings {
     static final int CONFIRM_DIALOG = 2;
 
     int theme;
-    int color;
+    int style;
+    int color; // for all buttons; automatic leaves it to the style
     int customColor;
     int size;
+    int height; // visible part, in percent of the space the launcher gives
     int opacity; // background, in percent
     boolean showHeader;
     boolean showLabels;
@@ -33,9 +42,13 @@ final class WidgetSettings {
         SharedPreferences prefs = prefs(context);
         WidgetSettings settings = new WidgetSettings();
         settings.theme = prefs.getInt("theme", THEME_AUTO);
-        settings.color = prefs.getInt("color", COLOR_AUTO);
+        settings.style = prefs.getInt("style", STYLE_COLORFUL);
+        // Until 1.12 "color" was only for black and white; don't recolor other styles with it.
+        settings.color = prefs.getInt("button_color", settings.style == STYLE_BLACK_WHITE
+                ? prefs.getInt("color", COLOR_AUTO) : COLOR_AUTO);
         settings.customColor = prefs.getInt("custom_color", 0xFF7FA6FF);
         settings.size = prefs.getInt("size", SIZE_MEDIUM);
+        settings.height = prefs.getInt("height", 80);
         settings.opacity = prefs.getInt("opacity", 100);
         settings.showHeader = prefs.getBoolean("header", true);
         settings.showLabels = prefs.getBoolean("labels", true);
@@ -46,9 +59,11 @@ final class WidgetSettings {
     void save(Context context) {
         prefs(context).edit()
                 .putInt("theme", theme)
-                .putInt("color", color)
+                .putInt("style", style)
+                .putInt("button_color", color)
                 .putInt("custom_color", customColor)
                 .putInt("size", size)
+                .putInt("height", height)
                 .putInt("opacity", opacity)
                 .putBoolean("header", showHeader)
                 .putBoolean("labels", showLabels)

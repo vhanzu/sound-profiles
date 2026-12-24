@@ -55,4 +55,20 @@
     <string name="picker_hue">Hue</string>
     <string name="picker_saturation">Saturation</string>
     <string name="picker_brightness">Brightness</string>
+    <string name="setting_style">Style</string>
+    <string-array name="style_names">
+        <item>Colorful</item>
+        <item>Black and white</item>
+        <item>Gradient</item>
+        <item>Neon</item>
+        <item>Pastel</item>
+        <item>Glass</item>
+    </string-array>
+    <string name="setting_height">Height: %1$d%%</string>
+    <string name="setting_language">Language</string>
+    <string-array name="language_names">
+        <item>Same as phone</item>
+        <item>English</item>
+        <item>Română</item>
+    </string-array>
 </resources>

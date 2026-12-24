@@ -38,7 +38,7 @@ Invoke-Tool "$jdk\bin\javac.exe" (@('-source', '8', '-target', '8', '-Xlint:-opt
     '-bootclasspath', "$androidJar;$tools\core-lambda-stubs.jar", '-d', "$out\classes") + $java)
 $classes = @(Get-ChildItem "$out\classes" -Recurse -Filter *.class | ForEach-Object FullName)
 Invoke-Tool "$jdk\bin\java.exe" (@('-cp', "$tools\lib\d8.jar", 'com.android.tools.r8.D8', '--release',
-    '--min-api', '28', '--lib', $androidJar, '--output', "$out\dex") + $classes)
+    '--min-api', '26', '--lib', $androidJar, '--output', "$out\dex") + $classes)
 Invoke-Tool "$jdk\bin\jar.exe" @('uf', "$out\unsigned.apk", '-C', "$out\dex", 'classes.dex')
 
 # Align and sign. Keep debug.keystore: updates only install over an app signed with the same key.

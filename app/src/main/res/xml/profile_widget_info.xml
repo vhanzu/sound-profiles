@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Before Android 12 launchers derive the rows from minHeight; above 40dp they reserve two. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:configure="app.soundprofiles.MainActivity"
     android:initialLayout="@layout/profile_widget"
     android:minWidth="180dp"
-    android:minHeight="66dp"
+    android:minHeight="40dp"
     android:minResizeWidth="150dp"
-    android:minResizeHeight="66dp"
+    android:minResizeHeight="40dp"
     android:previewLayout="@layout/profile_widget"
     android:resizeMode="horizontal|vertical"
     android:targetCellWidth="3"

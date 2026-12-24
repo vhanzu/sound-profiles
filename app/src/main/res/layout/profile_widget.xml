@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -37,128 +38,146 @@
             android:baselineAligned="false"
             android:orientation="horizontal">
 
-            <FrameLayout
+            <LinearLayout
                 android:id="@+id/normal"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
+                android:layout_marginHorizontal="2dp"
                 android:layout_weight="1"
-                android:background="@drawable/button_ripple">
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-                <ImageView
-                    android:id="@+id/normal_highlight"
+                <!-- Shows the ripple because a press on the parent reaches its children -->
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/button_shape"
-                    android:tint="@color/widget_active"
-                    android:visibility="visible" />
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_ripple">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    <ImageView
+                        android:id="@+id/normal_highlight"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/button_shape"
+                        android:tint="#188038" />
 
                     <ImageView
                         android:id="@+id/normal_icon"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_normal" />
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_normal"
+                        android:tint="@android:color/white" />
+                </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/normal_label"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:maxLines="1"
-                        android:text="@string/normal"
-                        android:textColor="@color/widget_content"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </FrameLayout>
+                <TextView
+                    android:id="@+id/normal_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:maxLines="1"
+                    android:text="@string/normal"
+                    android:textColor="@color/widget_content"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
-            <FrameLayout
+            <LinearLayout
                 android:id="@+id/vibrate"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
+                android:layout_marginHorizontal="2dp"
                 android:layout_weight="1"
-                android:background="@drawable/button_ripple">
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-                <ImageView
-                    android:id="@+id/vibrate_highlight"
+                <!-- Shows the ripple because a press on the parent reaches its children -->
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/button_shape"
-                    android:tint="@color/widget_active"
-                    android:visibility="invisible" />
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_ripple">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    <ImageView
+                        android:id="@+id/vibrate_highlight"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/button_shape"
+                        android:tint="#2DB85000" />
 
                     <ImageView
                         android:id="@+id/vibrate_icon"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_vibrate" />
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_vibrate"
+                        android:tint="#B85000" />
+                </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/vibrate_label"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:maxLines="1"
-                        android:text="@string/vibrate"
-                        android:textColor="@color/widget_content"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </FrameLayout>
+                <TextView
+                    android:id="@+id/vibrate_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:maxLines="1"
+                    android:text="@string/vibrate"
+                    android:textColor="@color/widget_content"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
-            <FrameLayout
+            <LinearLayout
                 android:id="@+id/muted"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
+                android:layout_marginHorizontal="2dp"
                 android:layout_weight="1"
-                android:background="@drawable/button_ripple">
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-                <ImageView
-                    android:id="@+id/muted_highlight"
+                <!-- Shows the ripple because a press on the parent reaches its children -->
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/button_shape"
-                    android:tint="@color/widget_active"
-                    android:visibility="invisible" />
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/button_ripple">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    <ImageView
+                        android:id="@+id/muted_highlight"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/button_shape"
+                        android:tint="#2DC5221F" />
 
                     <ImageView
                         android:id="@+id/muted_icon"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_muted" />
+                        android:padding="4dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_muted"
+                        android:tint="#C5221F" />
+                </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/muted_label"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:maxLines="1"
-                        android:text="@string/muted"
-                        android:textColor="@color/widget_content"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </FrameLayout>
+                <TextView
+                    android:id="@+id/muted_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:maxLines="1"
+                    android:text="@string/muted"
+                    android:textColor="@color/widget_content"
+                    android:textSize="12sp" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

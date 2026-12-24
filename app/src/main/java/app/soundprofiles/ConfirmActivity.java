@@ -1,10 +1,12 @@
 package app.soundprofiles;
 
+import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricManager.Authenticators;
 import android.hardware.biometrics.BiometricPrompt;
@@ -87,7 +89,17 @@ public class ConfirmActivity extends Activity {
         return WidgetSettings.CONFIRM_DIALOG;
     }
 
+    /** Whether the phone has a fingerprint sensor and the system prompt for it (Android 9). */
+    static boolean supportsFingerprint(Context context) {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                && context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_FINGERPRINT);
+    }
+
+    /** Whether a fingerprint can be used right now, which also needs one to be enrolled. */
     private static boolean hasFingerprint(Context context) {
+        if (!supportsFingerprint(context)) {
+            return false;
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             return context.getSystemService(BiometricManager.class)
                     .canAuthenticate(Authenticators.BIOMETRIC_STRONG)
@@ -97,6 +109,7 @@ public class ConfirmActivity extends Activity {
         return fingerprints != null && fingerprints.hasEnrolledFingerprints();
     }
 
+    @TargetApi(Build.VERSION_CODES.P)
     private void askFingerprint() {
         BiometricPrompt.Builder builder = newPrompt();
         // Offer the screen lock as fallback where Android supports it.
@@ -134,10 +147,12 @@ public class ConfirmActivity extends Activity {
         return getString(R.string.confirm_title, getString(modeLabel()));
     }
 
+    @TargetApi(Build.VERSION_CODES.P)
     private BiometricPrompt.Builder newPrompt() {
         return new BiometricPrompt.Builder(this).setTitle(title());
     }
 
+    @TargetApi(Build.VERSION_CODES.P)
     private void authenticate(BiometricPrompt.Builder builder) {
         builder.build().authenticate(new CancellationSignal(), getMainExecutor(),
                 new BiometricPrompt.AuthenticationCallback() {

@@ -37,15 +37,26 @@ public class ProfileWidget extends AppWidgetProvider {
             {0xFFE3CDBD, 0xFF5E4536}, // brown
     };
 
+    private static final int[] NEON_BACKGROUND = {0xFF0D0D16, 0xFF0D0D16};
+    private static final int[] NEON_HEADER = {0xFFE4E6F5, 0xFFE4E6F5};
+    private static final float GLASS_BACKGROUND = 0.35f; // share of the chosen opacity
+
     // Indexed by WidgetSettings.size
-    private static final int[] ICON_DP = {20, 24, 30};
     private static final int[] TEXT_SP = {10, 12, 14};
+    private static final float[] ICON_MARGIN = {0.28f, 0.18f, 0.08f}; // of the icon's space
+
+    static final int ONE_ROW_DP = 92; // typical, for the preview and until the launcher says
+    private static final int INSETS_DP = 9; // paddings in profile_widget.xml
+    private static final float LINE_HEIGHT = 1.35f; // relative to the text size
+    private static final float MAX_TEXT_SHARE = 0.55f; // of the height, the rest is for icons
 
     @Override
     public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);
         // An app update clears the widget, and Android doesn't always ask for a redraw after it.
-        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) {
+        // The texts are fixed when drawn, so a new phone language needs a redraw too.
+        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())
+                || Intent.ACTION_LOCALE_CHANGED.equals(intent.getAction())) {
             redrawIfPlaced(context);
         }
     }
@@ -75,7 +86,7 @@ public class ProfileWidget extends AppWidgetProvider {
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
         // Also runs after a reboot, which drops the watch job.
         RingerWatchJob.schedule(context);
-        manager.updateAppWidget(ids, buildViews(context, WidgetSettings.load(context)));
+        update(context, manager, ids);
     }
 
     @Override
@@ -84,9 +95,19 @@ public class ProfileWidget extends AppWidgetProvider {
     }
 
     static void updateAll(Context context) {
-        AppWidgetManager.getInstance(context).updateAppWidget(
-                new ComponentName(context, ProfileWidget.class),
-                buildViews(context, WidgetSettings.load(context)));
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        update(context, manager, manager.getAppWidgetIds(
+                new ComponentName(context, ProfileWidget.class)));
+    }
+
+    private static void update(Context context, AppWidgetManager manager, int[] ids) {
+        WidgetSettings settings = WidgetSettings.load(context);
+        for (int id : ids) {
+            int heightDp = manager.getAppWidgetOptions(id)
+                    .getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
+            manager.updateAppWidget(id,
+                    buildViews(context, settings, heightDp > 0 ? heightDp : ONE_ROW_DP));
+        }
     }
 
     static boolean hasMuteAccess(Context context) {
@@ -94,8 +115,24 @@ public class ProfileWidget extends AppWidgetProvider {
                 .isNotificationPolicyAccessGranted();
     }
 
-    static RemoteViews buildViews(Context context, WidgetSettings settings) {
+    static RemoteViews buildViews(Context context, WidgetSettings settings, int heightDp) {
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.profile_widget);
+
+        // Launchers don't go below one row, so a lower widget leaves the rest of it empty.
+        float density = context.getResources().getDisplayMetrics().density;
+        float visibleDp = heightDp * settings.height / 100f;
+        int emptyPx = Math.round((heightDp - visibleDp) / 2 * density);
+        views.setViewPadding(R.id.root, 0, emptyPx, 0, emptyPx);
+
+        // Shrink the text when it would crowd out the icons.
+        float contentDp = visibleDp - INSETS_DP;
+        int lines = (settings.showHeader ? 1 : 0) + (settings.showLabels ? 1 : 0);
+        float textDp = lines * TEXT_SP[settings.size] * LINE_HEIGHT
+                * context.getResources().getConfiguration().fontScale;
+        float textScale = Math.min(1, contentDp * MAX_TEXT_SHARE / Math.max(1, textDp));
+        float textSp = TEXT_SP[settings.size] * textScale;
+        int iconMargin = Math.round((contentDp - textDp * textScale)
+                * ICON_MARGIN[settings.size] * density);
 
         int[] background = {0xFFF3F4F9, 0xFF1E2025};
         int[] content = {0xFF1A1C20, 0xFFE4E6EC};
@@ -108,6 +145,7 @@ public class ProfileWidget extends AppWidgetProvider {
         }
 
         int[] highlight = highlight(context, settings.color, settings.customColor);
+        Integer chosenColor = settings.color == WidgetSettings.COLOR_AUTO ? null : highlight[1];
         int[] activeContent = content;
         if (settings.color == WidgetSettings.COLOR_CUSTOM) {
             // The same color serves both themes, so pick whichever text is readable on it.
@@ -115,11 +153,21 @@ public class ProfileWidget extends AppWidgetProvider {
             activeContent = new int[] {readable, readable};
         }
 
+        float opacity = settings.opacity / 100f;
+        if (settings.style == WidgetSettings.STYLE_NEON) {
+            background = NEON_BACKGROUND;
+            content = NEON_HEADER;
+        } else if (settings.style == WidgetSettings.STYLE_GLASS) {
+            opacity *= GLASS_BACKGROUND;
+        }
+
         setColor(context, views, android.R.id.background, "setColorFilter", background, settings);
-        views.setInt(android.R.id.background, "setImageAlpha", settings.opacity * 255 / 100);
+        views.setInt(android.R.id.background, "setImageAlpha", Math.round(opacity * 255));
 
         views.setViewVisibility(R.id.header, settings.showHeader ? View.VISIBLE : View.GONE);
-        views.setTextViewTextSize(R.id.header, TypedValue.COMPLEX_UNIT_SP, TEXT_SP[settings.size]);
+        // Set from here: the launcher would use the phone's language, not the app's.
+        views.setTextViewText(R.id.header, context.getString(R.string.widget_header));
+        views.setTextViewTextSize(R.id.header, TypedValue.COMPLEX_UNIT_SP, textSp);
         setColor(context, views, R.id.header, "setTextColor", content, settings);
 
         int current = context.getSystemService(AudioManager.class).getRingerMode();
@@ -133,23 +181,22 @@ public class ProfileWidget extends AppWidgetProvider {
 
         for (int i = 0; i < modes.length; i++) {
             boolean active = modes[i] == current;
-            views.setViewVisibility(highlights[i], active ? View.VISIBLE : View.INVISIBLE);
-            setColor(context, views, highlights[i], "setColorFilter", highlight, settings);
+            ButtonLook look = ButtonLook.of(settings.style, i, active, chosenColor, content,
+                    highlight, activeContent);
+            views.setImageViewResource(highlights[i], look.shape);
+            setColor(context, views, highlights[i], "setColorFilter", look.fill, settings);
+            views.setInt(highlights[i], "setImageAlpha", look.alpha);
+            views.setViewVisibility(highlights[i], View.VISIBLE);
 
-            int[] buttonContent = active ? activeContent : content;
-            setColor(context, views, icons[i], "setColorFilter", buttonContent, settings);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                int dp = ICON_DP[settings.size];
-                views.setViewLayoutWidth(icons[i], dp, TypedValue.COMPLEX_UNIT_DIP);
-                views.setViewLayoutHeight(icons[i], dp, TypedValue.COMPLEX_UNIT_DIP);
-            }
+            setColor(context, views, icons[i], "setColorFilter", look.icon, settings);
+            views.setViewPadding(icons[i], 0, iconMargin, 0, iconMargin);
 
             views.setViewVisibility(labels[i], settings.showLabels ? View.VISIBLE : View.GONE);
-            views.setTextViewTextSize(labels[i], TypedValue.COMPLEX_UNIT_SP,
-                    TEXT_SP[settings.size]);
-            setColor(context, views, labels[i], "setTextColor", buttonContent, settings);
-
             String name = context.getString(names[i]);
+            views.setTextViewText(labels[i], name);
+            views.setTextViewTextSize(labels[i], TypedValue.COMPLEX_UNIT_SP, textSp);
+            setColor(context, views, labels[i], "setTextColor", content, settings);
+
             views.setContentDescription(buttons[i],
                     active ? context.getString(R.string.active_description, name) : name);
             // The mode doubles as request code so the three intents stay distinct.

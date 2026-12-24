@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- White so the widget can tint it. Fading rings inside the tube make the glow.
+     The transparent fills are needed: a tinted shape without one is filled completely. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="#33FFFFFF" />
+            <stroke
+                android:width="7dp"
+                android:color="#22FFFFFF" />
+            <corners android:radius="@dimen/fully_round" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="@android:color/transparent" />
+            <stroke
+                android:width="4dp"
+                android:color="#55FFFFFF" />
+            <corners android:radius="@dimen/fully_round" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="@android:color/transparent" />
+            <stroke
+                android:width="2dp"
+                android:color="@android:color/white" />
+            <corners android:radius="@dimen/fully_round" />
+        </shape>
+    </item>
+</layer-list>

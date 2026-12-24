@@ -36,12 +36,22 @@ final class ColorAdapter extends ArrayAdapter<String> {
 
         GradientDrawable sample = new GradientDrawable();
         sample.setShape(GradientDrawable.OVAL);
-        sample.setColor(lightDark[ProfileWidget.isDark(getContext(), settings) ? 1 : 0]);
+        if (position == WidgetSettings.COLOR_AUTO
+                && settings.style != WidgetSettings.STYLE_BLACK_WHITE) {
+            // The style's own three colors
+            sample.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+            sample.setColors(new int[] {ButtonTones.ofProfile(0).solid,
+                    ButtonTones.ofProfile(1).solid, ButtonTones.ofProfile(2).solid});
+        } else {
+            sample.setColor(lightDark[ProfileWidget.isDark(getContext(), settings) ? 1 : 0]);
+        }
         sample.setStroke(Math.round(density), 0xFF808080);
         sample.setBounds(0, 0, size, size);
 
         TextView text = (TextView) view;
-        text.setCompoundDrawablesRelative(sample, null, null, null);
+        // Not the "relative" variant: the spinner measures rows before they are attached, when
+        // start and end aren't resolved yet, and would leave no room for the sample.
+        text.setCompoundDrawables(sample, null, null, null);
         text.setCompoundDrawablePadding(Math.round(12 * density));
         return view;
     }

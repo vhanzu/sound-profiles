@@ -55,4 +55,20 @@
     <string name="picker_hue">Nuanță</string>
     <string name="picker_saturation">Saturație</string>
     <string name="picker_brightness">Luminozitate</string>
+    <string name="setting_style">Stil</string>
+    <string-array name="style_names">
+        <item>Colorat</item>
+        <item>Alb-negru</item>
+        <item>Degrade</item>
+        <item>Neon</item>
+        <item>Pastel</item>
+        <item>Sticlă</item>
+    </string-array>
+    <string name="setting_height">Înălțime: %1$d%%</string>
+    <string name="setting_language">Limbă</string>
+    <string-array name="language_names">
+        <item>Ca telefonul</item>
+        <item>English</item>
+        <item>Română</item>
+    </string-array>
 </resources>

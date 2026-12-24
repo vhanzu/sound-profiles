@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android limits the radius to half the shape, so this always gives fully round ends. -->
+    <dimen name="fully_round">500dp</dimen>
+</resources>

@@ -1,19 +1,25 @@
 package app.soundprofiles;
 
 import android.app.Activity;
+import android.app.LocaleManager;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.LocaleList;
 import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.function.IntConsumer;
 
 /**
@@ -21,6 +27,9 @@ import java.util.function.IntConsumer;
  * this as the widget's own settings screen.
  */
 public class MainActivity extends Activity {
+
+    // In the order of R.array.language_names; empty follows the phone
+    private static final List<String> LANGUAGES = Arrays.asList("", "en", "ro");
 
     private WidgetSettings settings;
     private ColorAdapter colors;
@@ -36,6 +45,7 @@ public class MainActivity extends Activity {
         setUpPlacementButtons();
 
         bindSpinner(R.id.theme, settings.theme, value -> settings.theme = value);
+        bindSpinner(R.id.style, settings.style, value -> settings.style = value);
         colors = new ColorAdapter(this, settings);
         ((Spinner) findViewById(R.id.color)).setAdapter(colors);
         bindSpinner(R.id.color, settings.color, value -> {
@@ -47,8 +57,12 @@ public class MainActivity extends Activity {
         });
         findViewById(R.id.choose_color).setOnClickListener(v -> pickColor());
         bindSpinner(R.id.size, settings.size, value -> settings.size = value);
-        bindSpinner(R.id.confirm, settings.confirm, value -> settings.confirm = value);
-        bindOpacity();
+        bindConfirmation();
+        bindLanguage();
+        bindPercent(R.id.height, R.id.height_label, R.string.setting_height, settings.height,
+                value -> settings.height = value);
+        bindPercent(R.id.opacity, R.id.opacity_label, R.string.setting_opacity, settings.opacity,
+                value -> settings.opacity = value);
 
         Switch header = findViewById(R.id.show_header);
         header.setChecked(settings.showHeader);
@@ -117,31 +131,61 @@ public class MainActivity extends Activity {
         });
     }
 
-    private void bindOpacity() {
-        SeekBar opacity = findViewById(R.id.opacity);
-        showOpacity();
-        opacity.setProgress(settings.opacity);
-        opacity.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                settings.opacity = progress;
-                showOpacity();
-                onSettingChanged();
-            }
+    private void bindConfirmation() {
+        String[] names = getResources().getStringArray(R.array.confirm_names);
+        // Fingerprint comes first; without it the list starts at PIN.
+        int first = ConfirmActivity.supportsFingerprint(this)
+                ? WidgetSettings.CONFIRM_FINGERPRINT : WidgetSettings.CONFIRM_PIN;
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item,
+                Arrays.copyOfRange(names, first, names.length));
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        ((Spinner) findViewById(R.id.confirm)).setAdapter(adapter);
+        bindSpinner(R.id.confirm, Math.max(settings.confirm, first) - first,
+                position -> settings.confirm = position + first);
+    }
 
-            @Override
-            public void onStartTrackingTouch(SeekBar bar) {
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar bar) {
+    /** Android 13 and newer can give one app its own language, and remember it. */
+    private void bindLanguage() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            findViewById(R.id.language_row).setVisibility(View.GONE);
+            return;
+        }
+        LocaleManager locales = getSystemService(LocaleManager.class);
+        LocaleList chosen = locales.getApplicationLocales();
+        int current = chosen.isEmpty()
+                ? 0 : Math.max(0, LANGUAGES.indexOf(chosen.get(0).getLanguage()));
+        bindSpinner(R.id.language, current, position -> {
+            if (position != current) {
+                // Restarts this screen in the new language
+                locales.setApplicationLocales(
+                        LocaleList.forLanguageTags(LANGUAGES.get(position)));
             }
         });
     }
 
-    private void showOpacity() {
-        ((TextView) findViewById(R.id.opacity_label)).setText(
-                getString(R.string.setting_opacity, settings.opacity));
+    private void bindPercent(int barId, int labelId, int textId, int value,
+            IntConsumer onChanged) {
+        TextView label = findViewById(labelId);
+        label.setText(getString(textId, value));
+        SeekBar bar = findViewById(barId);
+        bar.setProgress(value);
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                label.setText(getString(textId, progress));
+                onChanged.accept(progress);
+                onSettingChanged();
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
     }
 
     /** Saves and previews; placed widgets are redrawn once, when leaving the screen. */
@@ -159,10 +203,14 @@ public class MainActivity extends Activity {
     }
 
     private void showPreview() {
+        // Only settings the chosen style uses
+        findViewById(R.id.theme_row).setVisibility(
+                settings.style == WidgetSettings.STYLE_NEON ? View.GONE : View.VISIBLE);
         findViewById(R.id.choose_color).setVisibility(
                 settings.color == WidgetSettings.COLOR_CUSTOM ? View.VISIBLE : View.GONE);
         ViewGroup preview = findViewById(R.id.preview);
         preview.removeAllViews();
-        preview.addView(ProfileWidget.buildViews(this, settings).apply(this, preview));
+        preview.addView(ProfileWidget.buildViews(this, settings, ProfileWidget.ONE_ROW_DP)
+                .apply(this, preview));
     }
 }

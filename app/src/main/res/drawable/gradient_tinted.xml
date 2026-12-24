@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- White so the widget can tint it; the tint keeps only the fading. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="315"
+        android:endColor="#CCFFFFFF"
+        android:startColor="#FFFFFFFF" />
+    <corners android:radius="@dimen/fully_round" />
+</shape>
